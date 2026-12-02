@@ -101,8 +101,13 @@ export default async function Home() {
                   <h3 className="mt-4 text-[28px] font-semibold leading-tight tracking-[-0.022em] text-foreground md:text-[32px]">
                     {'major' in entry && entry.major ? entry.major : entry.degree}
                   </h3>
-                  <p className="mt-1 text-[17px] text-foreground/80">{entry.degree}</p>
-                  <p className="text-[17px] text-muted-foreground">{entry.school}</p>
+                  <p className="mt-1 text-[17px]">
+                    <span className="text-foreground/80">{entry.degree}</span>
+                    <span aria-hidden="true" className="mx-2 text-foreground/25">
+                      ·
+                    </span>
+                    <span className="text-muted-foreground">{entry.school}</span>
+                  </p>
                   {coursework && (
                     <div className="mt-8 border-t border-border pt-5">
                       <p className="text-[13px] font-semibold text-muted-foreground">Coursework</p>
