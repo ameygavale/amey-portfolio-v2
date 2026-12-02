@@ -50,10 +50,9 @@ export async function getPhotoSources(): Promise<GalleryPhoto[]> {
 }
 
 export const VISION_LAB_FEATURED_ALTS = [
-  'milkyway',
-  'Chicago Riverwalk',
-  'Devil\'s Lake',
-  'Artist\'s Bluff'
+  'Grand Prismatic Spring',
+  'Chicago Skyline',
+  'Sunset Silhouette'
 ]
 
 export async function getFeaturedPhotos(): Promise<GalleryPhoto[]> {
@@ -63,5 +62,5 @@ export async function getFeaturedPhotos(): Promise<GalleryPhoto[]> {
     return match ? [match] : []
   })
 
-  return featured.length > 0 ? featured : photos.slice(0, 4)
+  return featured.length > 0 ? featured : photos.slice(0, 3)
 }

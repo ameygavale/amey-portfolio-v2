@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 import { ThemeToggle } from '@/components/ui/theme-toggle'
+import { SITE_CONFIG } from '@/lib/constants'
 
 const NAV_ITEMS = [
   { label: 'Home', href: '/#hero' },
@@ -73,41 +74,35 @@ export function Navbar() {
   }
 
   const getLinkClasses = (isActive: boolean) =>
-    `relative rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
-      isActive
-        ? 'bg-white text-slate-900 shadow-[0_6px_18px_rgba(15,23,42,0.18)] dark:bg-muted dark:text-foreground dark:shadow-none'
-        : 'text-slate-700 hover:text-slate-900 hover:bg-white/60 dark:text-muted-foreground dark:hover:text-foreground dark:hover:bg-muted/70'
+    `whitespace-nowrap px-2.5 py-1 text-[12px] transition-colors duration-200 md:px-3 ${
+      isActive ? 'text-foreground' : 'text-foreground/60 hover:text-foreground'
     }`
 
   return (
-    <nav className="sticky top-0 z-40 w-full border-b border-white/10 bg-white/80 backdrop-blur-md transition-colors dark:border-border dark:bg-background/95 dark:backdrop-blur-sm">
-      <div className="container mx-auto px-3 md:px-4">
-        <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 md:gap-4">
-          <div aria-hidden="true" />
-          <div className="flex min-w-0 items-center justify-center">
-            <div className="flex w-full max-w-full items-center gap-1 overflow-x-auto rounded-full border border-white/30 bg-white/75 p-1 shadow-[0_8px_30px_rgba(15,23,42,0.12)] backdrop-blur-xl transition-colors dark:border-border dark:bg-card dark:shadow-none dark:backdrop-blur-none md:w-auto md:flex-initial md:overflow-visible">
-              {NAV_ITEMS.map((item) => {
-                const isAnchor = item.href.startsWith('/#')
-                const isActive = isAnchor
-                  ? activeSection === item.href.slice(2)
-                  : pathname === item.href
+    <nav className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl backdrop-saturate-150">
+      <div className="container mx-auto max-w-5xl px-4">
+        <div className="flex h-12 items-center justify-between gap-3">
+          <Link href="/#hero" className="shrink-0 text-[14px] font-semibold tracking-tight text-foreground">
+            {SITE_CONFIG.name}
+          </Link>
+          <div className="flex min-w-0 items-center overflow-x-auto">
+            {NAV_ITEMS.filter((item) => item.label !== 'Home').map((item) => {
+              const isAnchor = item.href.startsWith('/#')
+              const isActive = isAnchor ? activeSection === item.href.slice(2) : pathname === item.href
 
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => handleNavClick(item.href)}
-                    className={getLinkClasses(isActive)}
-                  >
-                    {item.label}
-                  </Link>
-                )
-              })}
-            </div>
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => handleNavClick(item.href)}
+                  className={getLinkClasses(isActive)}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
           </div>
-
-          <div className="flex items-center justify-end gap-3">
-            <span className="status-live hidden sm:inline-flex">ready</span>
+          <div className="flex shrink-0 items-center gap-2">
             <ThemeToggle />
           </div>
         </div>

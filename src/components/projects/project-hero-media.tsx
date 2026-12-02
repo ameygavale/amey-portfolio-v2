@@ -1,6 +1,6 @@
 import Image from 'next/image'
 
-import { ProjectVideoStack } from '@/components/projects/project-video-stack'
+import { ProjectVideoGrid } from '@/components/projects/project-video-grid'
 
 interface ProjectHeroMediaProps {
   title: string
@@ -12,24 +12,19 @@ interface ProjectHeroMediaProps {
 export function ProjectHeroMedia({ title, image, videos, projectSlug }: ProjectHeroMediaProps) {
   if (videos.length > 0) {
     return (
-      <ProjectVideoStack
-        videos={videos}
-        projectTitle={title}
-        projectSlug={projectSlug}
-        posterImage={image}
-      />
+      <ProjectVideoGrid videos={videos} projectTitle={title} projectSlug={projectSlug} />
     )
   }
 
   if (image) {
     return (
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-muted">
+      <div className="relative aspect-video w-full overflow-hidden rounded-[1.75rem] bg-card">
         <Image
           src={image}
           alt={title}
           fill
           className="object-cover"
-          sizes="(min-width: 768px) 400px, 100vw"
+          sizes="(min-width: 1024px) 1000px, 100vw"
           priority
         />
       </div>
@@ -37,7 +32,7 @@ export function ProjectHeroMedia({ title, image, videos, projectSlug }: ProjectH
   }
 
   return (
-    <div className="flex aspect-video w-full items-center justify-center rounded-xl bg-gradient-to-br from-muted to-muted/60 text-sm font-medium text-muted-foreground">
+    <div className="flex aspect-video w-full items-center justify-center rounded-[1.75rem] bg-card text-sm font-medium text-muted-foreground">
       Visual coming soon
     </div>
   )

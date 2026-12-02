@@ -32,8 +32,6 @@ export function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
   return (
     <section id="projects" className="relative py-20">
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-70 dark:hidden">
-        <div className="ambient-glow absolute left-[8%] top-10 h-72 w-72 bg-primary/20 blur-[150px]" />
-        <div className="ambient-glow absolute right-[12%] bottom-[-25%] h-80 w-80 bg-secondary/20 blur-[160px]" />
       </div>
       <div className="container mx-auto px-4">
         <SectionHeader

@@ -1,7 +1,9 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+
+import { PhotoLightbox } from '@/components/photography/photo-lightbox'
 
 import type { GalleryPhoto } from './types'
 
@@ -42,30 +44,7 @@ function GalleryImage({
 }
 
 export function PhotoGallery({ photos }: PhotoGalleryProps) {
-  const [activePhoto, setActivePhoto] = useState<GalleryPhoto | null>(null)
-
-  useEffect(() => {
-    if (!activePhoto) {
-      return
-    }
-
-    const originalOverflow = document.body.style.overflow
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setActivePhoto(null)
-      }
-    }
-
-    document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      document.body.style.overflow = originalOverflow
-      window.removeEventListener('keydown', handleKeyDown)
-    }
-  }, [activePhoto])
-
-  const closePreview = () => setActivePhoto(null)
+  const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
   return (
     <>
@@ -82,7 +61,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
             <div className="pointer-events-none absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300 group-hover:opacity-60 group-focus-within:opacity-60" />
             <button
               type="button"
-              onClick={() => setActivePhoto(photo)}
+              onClick={() => setActiveIndex(index)}
               className="absolute inset-x-4 bottom-4 rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-gray-900 opacity-0 shadow-md transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100"
               aria-label={`Preview ${photo.alt}`}
             >
@@ -92,39 +71,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
         ))}
       </div>
 
-      {activePhoto && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-          role="dialog"
-          aria-modal="true"
-          onClick={closePreview}
-        >
-          <div
-            className="relative w-full max-w-5xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={closePreview}
-              className="absolute right-0 top-0 rounded-full bg-white/90 px-3 py-1 text-sm font-medium text-gray-900 shadow"
-            >
-              Close
-            </button>
-            <div
-              className="relative mt-12 w-full bg-black/20"
-              style={{ height: 'min(80vh, 90vw)', maxWidth: 'min(90vw, 1200px)' }}
-            >
-              <GalleryImage
-                src={activePhoto.preview}
-                alt={activePhoto.alt}
-                priority
-                sizes="100vw"
-                className="object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      )}
+      <PhotoLightbox photos={photos} index={activeIndex} onIndexChange={setActiveIndex} />
     </>
   )
 }

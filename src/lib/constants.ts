@@ -1,9 +1,9 @@
 export const SITE_CONFIG = {
-  name: 'Amey Vilas Gavale',
-  shortName: 'AVG',
+  name: 'Amey Gavale',
+  shortName: 'AG',
   tagline: 'Autonomy & Robotics Engineer',
   hook:
-    'I build robots that see, navigate, and dock, from crop rows to open water.',
+    'I build robots that perceive, navigate, and learn from every run.',
   description:
     'Robotics engineer specializing in autonomy, perception, and software integration for intelligent systems.',
   url: 'https://amey-portfolio-v2.vercel.app',
@@ -47,6 +47,8 @@ export type ProjectConfig = {
   id: number | string
   slug: string
   title: string
+  /** Short name shown on project cards; the full title stays on the case-study page. */
+  shortTitle?: string
   description: string
   image?: string | null
   media?: string | string[] | null
@@ -63,6 +65,7 @@ export const PROJECTS: ProjectConfig[] = [
     id: 1,
     slug: 'over-the-crop-canopy-phenotyping-robot',
     title: 'Real-Time Perception & Sensor-Fusion Navigation for an Autonomous Field Robot',
+    shortTitle: 'Self-Driving Farm Robot',
     description:
       'Built a ROS 2 perception pipeline (U-Net/MobileNetV2 segmentation, vanishing-point regression, GNSS-camera EKF fusion) for an autonomous farm vehicle, improving perception accuracy by 30% and path-tracking speed by 25%.',
     image: '/images/projects/amiga.jpg',
@@ -101,11 +104,11 @@ export const PROJECTS: ProjectConfig[] = [
     id: 2,
     slug: 'blue-boat-usv-autonomous-docking-navigation',
     title: 'Development perception stack of Blue Boat USV (Autonomous Docking & Navigation)',
+    shortTitle: 'Self-Driving Boat',
     description:
       'Engineered a BlueBoat USV autonomy suite with mission planning, docking controller, and multi-sensor fusion that sustained reliable operations in wave-disturbed trials.',
     image: '/images/projects/blueboat.jpg',
-    media: 'blueboat_vid.mp4',
-    videoLinks: ['https://youtu.be/6SlrlSspAqo?si=B_Cv_zZoPdQyid_P'],
+    media: '/project-media/blueboat_vid.mp4',
     technologies: ['ROS2', 'Gazebo', 'Sensor Fusion', 'Marine Control'],
     github: '',
     demo: '',
@@ -138,14 +141,11 @@ export const PROJECTS: ProjectConfig[] = [
     id: 3,
     slug: 'gem-e4-autonomous-vehicle-pedestrian-detection-control',
     title: 'Gem e4 Autonomous Vehicle Development (Pedestrian Detection & Control)',
+    shortTitle: 'Self-Driving Car',
     description:
       'Integrated LiDAR, stereo vision, and MPC-based control on the GEM e4 platform to deliver dependable lane keeping with real-time pedestrian detection in urban scenarios.',
     image: '/images/projects/gem.jpg',
-    media: ['gem1_vid.mp4', 'gem2_vid.mp4'],
-    videoLinks: [
-      'https://youtu.be/msFjLbViays?si=tW4hoYTwKkfxVb6y',
-      'https://youtu.be/Vv8QWqIuXAg?si=-klAdv1BJEsuKisO'
-    ],
+    media: ['/project-media/gem1_vid.mp4', '/project-media/gem2_vid.mp4'],
     technologies: ['ROS2', 'MPC', 'LiDAR', 'Perception'],
     github: '',
     demo: '',
@@ -178,6 +178,7 @@ export const PROJECTS: ProjectConfig[] = [
     id: 4,
     slug: 'distracted-driving-behavior-classification',
     title: 'Classifying Distracted Driving Behavior using CNN and Pose Estimation',
+    shortTitle: 'Distracted-Driver Detection',
     description:
       'Deployed grayscale CNN and pose-estimation pipeline that achieved 97% accuracy on the State Farm Distracted Driver dataset with 99.9% precision for real-time alerts.',
     image: '/images/projects/cnn.jpg',
@@ -213,6 +214,7 @@ export const PROJECTS: ProjectConfig[] = [
     id: 5,
     slug: 'vision-based-robotic-sorting-system',
     title: 'Vision-Based Robotic Sorting System',
+    shortTitle: 'Robotic Sorting Arm',
     description:
       'Built a UR3-based sorting cell with inverse kinematics and camera feedback to classify multi-color parcels in under a minute, ready for barcode and AMR integration.',
     image: '/images/projects/ur3.jpg',
@@ -249,6 +251,7 @@ export const PROJECTS: ProjectConfig[] = [
     id: 6,
     slug: 'vtol-uav-design-analysis',
     title: 'Design and Analysis of VTOL UAV',
+    shortTitle: 'VTOL Drone',
     description:
       'Implemented gain-scheduled cascaded PID control for a hybrid VTOL platform spanning hover, transition, and cruise with MATLAB/Simulink-driven guidance and safety interlocks.',
     image: null,
@@ -284,6 +287,7 @@ export const PROJECTS: ProjectConfig[] = [
     id: 7,
     slug: 'multi-scale-image-processing-3d-reconstruction',
     title: 'Multi-Scale Image Processing & 3D Reconstruction',
+    shortTitle: '3D Reconstruction',
     description:
       'Built advanced computer vision pipelines using SIFT, RANSAC, photometric stereo, and Fourier methods for image stitching, 3D surface reconstruction, and color channel alignment.',
     image: '/images/projects/multi-scale-image-processing-3d-reconstruction.jpg',
@@ -327,6 +331,7 @@ export const PROJECTS: ProjectConfig[] = [
     id: 8,
     slug: 'indoor-localization-surveillance-system-raspberry-pi',
     title: 'Indoor Localization & Surveillance System using Raspberry Pi',
+    shortTitle: 'Indoor Tracking System',
     description:
       'Developed an indoor surveillance system using Raspberry Pi, Sense Hat, and OpenCV for motion detection, face tracking, and indoor localization via RSSI and PDR.',
     image: '/images/projects/indoor-localization-surveillance-system-raspberry-pi.jpg',
@@ -362,6 +367,7 @@ export const PROJECTS: ProjectConfig[] = [
     id: 9,
     slug: 'postrack-smart-posture-detection',
     title: 'PosTrack: Smart Posture Detection',
+    shortTitle: 'PosTrack',
     description:
       'Built a real-time webcam-based posture detection system using MediaPipe for facial and body landmark tracking, enabling low-cost, hardware-free posture monitoring.',
     image: '/images/projects/postrack-smart-posture-detection.jpg',
@@ -403,9 +409,9 @@ export const EXPERIENCE = [
     endDate: 'Present',
     location: 'Champaign, IL',
     achievements: [
-      'Researching and developing autonomous capabilities for Crazyflie nano-drones, focusing on reinforcement learning and vision-based control.',
-      'Designing a Turtle Mode for autonomous self-recovery, enabling drones to right themselves and resume operation after inversion.',
-      'Building a multi-drone testing framework for training reinforcement learning policies on real hardware, reducing reliance on simulation.'
+      'Developing a hardware-integrated, LLM-driven Recursive Self-Improvement (RSI) framework for autonomous drone racing on Crazyflie 2.1 Brushless UAVs.',
+      'Integrating sim-to-real policy optimization, autonomous crash recovery via DShot-based bidirectional ESC control (Turtle Mode), and precision wireless charging.',
+      'Working toward persistent, self-improving robotic autonomy with minimal human intervention.'
     ]
   },
   {
@@ -470,16 +476,6 @@ export const EDUCATION = [
     ]
   },
   {
-    school: 'College of Engineering Pune',
-    degree: 'Post Graduate Diploma',
-    major: 'Data Science and Artificial Intelligence',
-    startDate: 'Aug 2021',
-    endDate: 'Aug 2022',
-    details: [
-      'Coursework: Machine Learning, Statistics and Linear Algebra, DBMS, Time Series Analysis, Artificial Intelligence, Deep Learning, Natural Language Processing.'
-    ]
-  },
-  {
     school: 'Pune University',
     degree: 'Bachelor of Engineering',
     major: 'Mechanical Engineering',
@@ -493,19 +489,27 @@ export const EDUCATION = [
 
 export const SKILLS = [
   {
-    category: 'Programming',
-    items: ['Python', 'C++', 'MATLAB', 'PyTorch', 'TensorFlow', 'ROS2', 'gRPC', 'SQL', 'CUDA']
+    category: 'Languages',
+    items: ['C++', 'Python', 'CUDA', 'MATLAB', 'SQL']
   },
   {
-    category: 'Software',
-    items: ['SLAM', 'Tableau', 'Sensor Fusion', 'Computer Vision', 'CNNs', 'YOLO', 'Pose Estimation', 'Depth Mapping', 'Docker', 'Git', 'Linux']
+    category: 'Robotics',
+    items: ['ROS 2', 'Gazebo', 'Isaac Sim', 'SLAM', 'Sensor Fusion']
+  },
+  {
+    category: 'Perception & ML',
+    items: ['PyTorch', 'TensorFlow', 'TensorRT', 'OpenCV', 'YOLO', 'DINOv2 / ViT', 'Pose Estimation', 'Depth Mapping', '3D Reconstruction', 'RANSAC']
+  },
+  {
+    category: 'Control & Estimation',
+    items: ['MPC', 'PID', 'EKF']
   },
   {
     category: 'Hardware',
-    items: ['LiDAR', 'Stereo Vision', 'GNSS', 'IMU', 'UR3', 'Raspberry Pi', 'GPIO', 'I2C', 'SPI', 'Jetson']
+    items: ['LiDAR', 'Stereo Cameras', 'IMU', 'GNSS', 'NVIDIA Jetson', 'Raspberry Pi', 'UR3 Arm', 'Crazyflie 2.1', 'GPIO · I²C · SPI']
   },
   {
-    category: 'Core Competencies',
-    items: ['Data Structures & Algorithms', 'Distributed Systems', 'Computer Vision', 'SLAM', 'Sensor Fusion']
+    category: 'Engineering',
+    items: ['Docker', 'Git', 'Linux', 'gRPC']
   }
 ]

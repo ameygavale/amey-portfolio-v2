@@ -9,64 +9,65 @@
 }
 
 @layer base {
+  /* Apple.com-inspired palette (HSL): white / #f5f5f7 surfaces, #1d1d1f text, #6e6e73 secondary, #0071e3 accent */
   :root {
-    --background: 210 18% 98%;
-    --foreground: 215 28% 12%;
-    --card: 0 0% 100%;
-    --card-foreground: 215 28% 12%;
+    --background: 0 0% 100%;
+    --foreground: 240 3% 12%;
+    --card: 240 11% 96%;
+    --card-foreground: 240 3% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 215 28% 12%;
-    --primary: 198 38% 36%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 16% 90%;
-    --secondary-foreground: 215 28% 12%;
-    --muted: 210 18% 94%;
-    --muted-foreground: 215 12% 38%;
-    --accent: 210 14% 92%;
-    --accent-foreground: 215 28% 12%;
-    --signal: 142 45% 38%;
-    --signal-foreground: 142 20% 96%;
+    --popover-foreground: 240 3% 12%;
+    --primary: 211 100% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 11% 96%;
+    --secondary-foreground: 240 3% 12%;
+    --muted: 240 11% 96%;
+    --muted-foreground: 240 2% 43%;
+    --accent: 240 11% 96%;
+    --accent-foreground: 240 3% 12%;
+    --signal: 211 100% 45%;
+    --signal-foreground: 0 0% 100%;
     --destructive: 0 72% 44%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 210 16% 84%;
-    --input: 210 16% 84%;
-    --ring: 198 38% 36%;
-    --chart-1: 198 38% 36%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 84%;
+    --input: 240 6% 84%;
+    --ring: 211 100% 45%;
+    --chart-1: 211 100% 45%;
     --chart-2: 142 45% 38%;
     --chart-3: 32 50% 48%;
     --chart-4: 42 70% 50%;
     --chart-5: 280 25% 50%;
-    --radius: 0.625rem;
+    --radius: 1.125rem;
   }
 
   .dark {
-    --background: 215 14% 7%;
-    --foreground: 210 12% 86%;
-    --card: 215 12% 10%;
-    --card-foreground: 210 12% 86%;
-    --popover: 215 12% 10%;
-    --popover-foreground: 210 12% 86%;
-    --primary: 195 24% 52%;
-    --primary-foreground: 215 14% 8%;
-    --secondary: 215 10% 14%;
-    --secondary-foreground: 210 10% 78%;
-    --muted: 215 10% 13%;
-    --muted-foreground: 215 8% 52%;
-    --accent: 215 10% 16%;
-    --accent-foreground: 210 12% 86%;
-    --signal: 142 38% 44%;
-    --signal-foreground: 142 15% 92%;
+    --background: 0 0% 0%;
+    --foreground: 240 11% 96%;
+    --card: 240 3% 12%;
+    --card-foreground: 240 11% 96%;
+    --popover: 240 3% 12%;
+    --popover-foreground: 240 11% 96%;
+    --primary: 210 100% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 3% 12%;
+    --secondary-foreground: 240 11% 96%;
+    --muted: 240 3% 12%;
+    --muted-foreground: 240 2% 54%;
+    --accent: 240 3% 16%;
+    --accent-foreground: 240 11% 96%;
+    --signal: 210 100% 58%;
+    --signal-foreground: 0 0% 100%;
     --destructive: 0 55% 45%;
-    --destructive-foreground: 210 12% 86%;
-    --border: 215 10% 18%;
-    --input: 215 10% 18%;
-    --ring: 195 24% 52%;
-    --chart-1: 195 24% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 3% 22%;
+    --input: 240 3% 22%;
+    --ring: 210 100% 58%;
+    --chart-1: 210 100% 58%;
     --chart-2: 142 38% 44%;
     --chart-3: 32 35% 50%;
     --chart-4: 42 40% 52%;
     --chart-5: 280 20% 55%;
-    --radius: 0.5rem;
+    --radius: 1.125rem;
   }
 }
 
@@ -77,135 +78,63 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
   }
 
   body {
     @apply bg-background text-foreground antialiased;
     min-height: 100vh;
-    background-color: hsl(var(--background));
-    background-image:
-      linear-gradient(hsl(var(--border) / 0.22) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--border) / 0.22) 1px, transparent 1px);
-    background-size: 32px 32px;
-    background-position: center top;
+    font-feature-settings: 'kern';
+    letter-spacing: -0.011em;
   }
 
-  .dark body {
-    background-image:
-      radial-gradient(ellipse 100% 60% at 50% -20%, hsl(215 16% 11% / 0.85), transparent 55%),
-      linear-gradient(hsl(var(--border) / 0.35) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--border) / 0.35) 1px, transparent 1px);
-    background-size: auto, 28px 28px, 28px 28px;
+  h1, h2, h3 {
+    letter-spacing: -0.022em;
   }
 }
 
 @layer components {
+  /* Apple-style tile: soft gray surface, large radius, no outline */
   .panel {
-    @apply rounded-lg border border-border bg-card;
+    @apply rounded-[1.375rem] border-0 bg-card;
   }
 
   .panel-brackets {
     @apply panel relative;
   }
 
-  .panel-brackets::before,
-  .panel-brackets::after {
-    content: '';
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    pointer-events: none;
-    opacity: 0.45;
-  }
-
-  .panel-brackets::before {
-    top: 10px;
-    left: 10px;
-    border-top: 1px solid hsl(var(--primary));
-    border-left: 1px solid hsl(var(--primary));
-  }
-
-  .panel-brackets::after {
-    right: 10px;
-    bottom: 10px;
-    border-right: 1px solid hsl(var(--primary));
-    border-bottom: 1px solid hsl(var(--primary));
-  }
-
-  .dark .panel {
-    box-shadow: inset 0 1px 0 0 hsl(210 12% 86% / 0.04);
-  }
-
   .chip {
-    @apply rounded-md border border-border bg-muted px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground;
+    @apply rounded-full bg-background px-3 py-1 text-[13px] font-medium text-foreground/80;
   }
 
+  .dark .chip {
+    @apply bg-accent;
+  }
+
+  /* small eyebrow above section titles */
   .module-label {
-    @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground;
-  }
-
-  .module-label::before {
-    content: '';
-    display: inline-block;
-    height: 6px;
-    width: 6px;
-    border: 1px solid hsl(var(--primary) / 0.6);
-    background: hsl(var(--primary) / 0.15);
+    @apply inline-flex items-center text-[15px] font-semibold text-muted-foreground;
   }
 
   .status-live {
-    @apply inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground;
-  }
-
-  .status-live::before {
-    content: '';
-    display: inline-block;
-    height: 6px;
-    width: 6px;
-    border-radius: 9999px;
-    background: hsl(var(--signal));
-    box-shadow: 0 0 6px hsl(var(--signal) / 0.45);
+    display: none !important;
   }
 
   .telemetry {
-    @apply font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground;
+    @apply text-sm font-medium text-muted-foreground;
   }
 
   .frame-brackets {
     @apply relative;
   }
 
-  .frame-brackets::before,
-  .frame-brackets::after {
-    content: '';
-    position: absolute;
-    z-index: 10;
-    width: 14px;
-    height: 14px;
-    pointer-events: none;
-    opacity: 0.55;
-  }
-
-  .frame-brackets::before {
-    top: 12px;
-    left: 12px;
-    border-top: 1px solid hsl(var(--foreground) / 0.35);
-    border-left: 1px solid hsl(var(--foreground) / 0.35);
-  }
-
-  .frame-brackets::after {
-    right: 12px;
-    bottom: 12px;
-    border-right: 1px solid hsl(var(--foreground) / 0.35);
-    border-bottom: 1px solid hsl(var(--foreground) / 0.35);
-  }
-
   .ambient-glow {
-    @apply pointer-events-none absolute rounded-full blur-[150px];
+    display: none;
   }
 
-  .dark .ambient-glow {
-    display: none;
+  /* Apple-style text link with chevron */
+  .apple-link {
+    @apply inline-flex items-center gap-1 text-[17px] font-normal text-primary hover:underline;
   }
 
   .video-stack-enter {

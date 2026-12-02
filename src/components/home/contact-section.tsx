@@ -25,13 +25,9 @@ export function ContactSection({
   return (
     <section id="contact" className="relative py-20">
       <div className="pointer-events-none absolute inset-0 -z-10 dark:hidden">
-        <div className="ambient-glow absolute left-[12%] top-[15%] h-64 w-64 bg-primary/20 blur-[150px]" />
-        <div className="ambient-glow absolute right-[18%] bottom-[-20%] h-72 w-72 bg-secondary/20 blur-[150px]" />
       </div>
       <div className="container mx-auto px-4">
         <div className="panel-brackets relative overflow-hidden p-10">
-          <div className="pointer-events-none absolute -top-24 left-20 h-60 w-60 rounded-full bg-white/20 blur-[140px] opacity-40 dark:hidden" />
-          <div className="pointer-events-none absolute bottom-[-28%] right-10 h-72 w-72 rounded-full bg-black/30 blur-[120px] opacity-40 dark:hidden" />
           <div className="relative grid gap-8 md:grid-cols-[2fr_1fr] md:items-center">
             <div className="space-y-5">
               <span className="module-label">Contact</span>
@@ -39,7 +35,7 @@ export function ContactSection({
                 Let&apos;s build the next robot together.
               </h2>
               <p className="text-base text-muted-foreground md:text-lg">
-                I&apos;m exploring full-time opportunities for 2025/26 focused on autonomy, perception, and
+                I&apos;m exploring full-time opportunities for 2027 focused on autonomy, perception, and
                 multi-robot systems. If you&apos;re pushing the frontier of Autonomy &amp; Robotics, I&apos;d love
                 to chat.
               </p>
@@ -76,7 +72,7 @@ export function ContactSection({
                 </Button>
               </div>
             </div>
-            <div className="panel space-y-3 p-6 font-mono text-xs">
+            <div className="panel space-y-3 p-6 text-xs">
               <div className="flex items-center justify-between">
                 <span className="telemetry text-muted-foreground">email</span>
                 <TrackedLink
@@ -98,7 +94,7 @@ export function ContactSection({
                 </TrackedLink>
               </div>
               <div className="flex items-center justify-between">
-                <span className="telemetry text-muted-foreground">loc</span>
+                <span className="telemetry text-muted-foreground">location</span>
                 <span className="font-medium text-foreground">{location}</span>
               </div>
             </div>

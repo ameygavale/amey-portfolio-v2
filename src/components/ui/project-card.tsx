@@ -7,6 +7,7 @@ import type { ProjectConfig } from '@/lib/constants'
 type ProjectCardProps = Pick<
   ProjectConfig,
   | 'title'
+  | 'shortTitle'
   | 'description'
   | 'image'
   | 'technologies'
@@ -21,6 +22,7 @@ type ProjectCardProps = Pick<
 
 export function ProjectCard({
   title,
+  shortTitle,
   description,
   image,
   technologies,
@@ -72,7 +74,7 @@ export function ProjectCard({
             {category}
           </span>
           {caseStudy.highlightMetric && (
-            <span className="rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-primary backdrop-blur-sm">
+            <span className="rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold text-neutral-900 backdrop-blur-md">
               {caseStudy.highlightMetric}
             </span>
           )}
@@ -80,7 +82,7 @@ export function ProjectCard({
       </div>
 
       <div className="space-y-5 p-6">
-        <h3 className="text-2xl font-semibold text-card-foreground">{title}</h3>
+        <h3 className="text-2xl font-semibold tracking-[-0.02em] text-card-foreground">{shortTitle ?? title}</h3>
         <p className="text-muted-foreground">{description}</p>
 
         <div className="flex flex-wrap gap-2">
